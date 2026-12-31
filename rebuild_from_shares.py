@@ -28,12 +28,13 @@ HDR = {
 }
 ITER = 210000
 PWD_MAIN = "video4share"  # 主站口令，仅在内存使用
+FIXED_SALT = bytes.fromhex("4c1d937166c57a15ae9f25df43496699")  # 全站统一 salt，前端用 list.enc 派生的 CK 解所有桶
 CAT = "专利评估与交易谈判"
 
 def enc_bytes(plain_obj, pwd):
     raw = json.dumps(plain_obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     comp = zlib.compress(raw)
-    salt = os.urandom(16); iv = os.urandom(12)
+    salt = FIXED_SALT; iv = os.urandom(12)
     key = hashlib.pbkdf2_hmac("sha256", pwd.encode(), salt, ITER, dklen=32)
     ct = AESGCM(key).encrypt(iv, comp, None)
     return base64.b64encode(salt + iv + ct).decode("ascii")

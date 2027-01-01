@@ -49,8 +49,10 @@
 <script>
 (function () {
   'use strict';
-  var id = new URLSearchParams(location.search).get('id') || '';
-  var file = 'data/scripts/' + encodeURIComponent(id) + '.enc';
+  var qs = new URLSearchParams(location.search);
+  var sid = qs.get('id') || '';              // 逐字稿脚本文件 id（en-xxx / legacy-xxx / 命名脚本）
+  var id = qs.get('vid') || sid;             // 视频短码：用于跨窗口播放同步高亮与「返回播放」
+  var file = 'data/scripts/' + encodeURIComponent(sid) + '.enc';
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -125,7 +127,7 @@
       if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { alert('已复制全文'); });
     };
   };
-  if (!id) { showNoScript(); return; }
+  if (!sid) { showNoScript(); return; }
   fetch(file, { cache: 'no-store' }).then(function (res) {
     if (!res.ok) { showNoScript(); return; }
     window.SPH_GATE.boot({

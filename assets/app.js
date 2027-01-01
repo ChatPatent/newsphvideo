@@ -117,6 +117,7 @@
       '<div class="card-body">' +
         '<h3>' + esc(v.title) + '</h3>' +
         '<p class="en">' + [v.titleEn, v.publish, v.lang, v.duration].filter(Boolean).map(esc).join(' · ') + '</p>' +
+        (v.summary ? '<p class="summary">' + esc(v.summary) + '</p>' : '') +
         '<div class="facts">' + tags + '</div>' +
         '<div class="actions">' +
           '<a class="btn primary play-link" href="play.html?id=' + esc(v.id) + '" target="_blank" rel="opener">▶ 在线播放（新窗口）</a>' +
@@ -153,7 +154,8 @@
       if (activeLang && (v.lang || '英文') !== activeLang) return false;
       if (activeCat && v.category !== activeCat) return false;
       if (!kw) return true;
-      var hay = [v.title, v.titleEn, v.category, v.publish, v.lang, (v.tags || []).join(' ')].join(' ').toLowerCase();
+      var hay = [v.title, v.titleEn, v.category, v.publish, v.lang, v.summary,
+                 (v.tags || []).join(' '), (v.keywords || []).join(' ')].join(' ').toLowerCase();
       return hay.indexOf(kw) >= 0;
     });
 
